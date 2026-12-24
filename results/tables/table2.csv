@@ -1,0 +1,24 @@
+id,name,family,acquisition
+B01,BayesLinear,Bayesian,EUBO_moment_proxy
+B02,RFF-Bayes,Bayesian,EUBO_moment_proxy
+B03,Bayesian Bradley-Terry logistic (Laplace),Bayesian,EUBO_moment_proxy
+B04,Bayesian Thurstone-Mosteller probit (Laplace),Bayesian,EUBO_moment_proxy
+B05,"GP preference learning, RBF kernel",Bayesian,botorch_native_EUBO
+B06,"GP preference learning, Matérn kernel",Bayesian,botorch_native_EUBO
+L01,Bradley-Terry logistic L2,Linear-kernel,EUBO_moment_proxy
+L02,Bradley-Terry elastic-net,Linear-kernel,EUBO_moment_proxy
+L03,Thurstone-Mosteller probit GLM,Linear-kernel,EUBO_moment_proxy
+L04,Linear RankSVM,Linear-kernel,EUBO_moment_proxy
+L05,RBF RankSVM,Linear-kernel,EUBO_moment_proxy
+L06,RBF kernel logistic,Linear-kernel,EUBO_moment_proxy
+L07,Pairwise Gaussian-process classifier,Linear-kernel,EUBO_moment_proxy
+T01,kNN pairwise,Instance-tree,EUBO_moment_proxy
+T02,DecisionTree pairwise,Instance-tree,EUBO_moment_proxy
+T03,RandomForest pairwise,Instance-tree,EUBO_moment_proxy
+T04,ExtraTrees pairwise,Instance-tree,EUBO_moment_proxy
+G01,GradientBoosting pairwise classifier,Boosting,EUBO_moment_proxy
+G02,XGBoost pairwise,Boosting,EUBO_moment_proxy
+G03,LightGBM pairwise,Boosting,EUBO_moment_proxy
+N01,"Pairwise MLP, RankNet-style loss",Neural,EUBO_moment_proxy
+N02,Deep ensemble of pairwise MLPs,Neural,EUBO_moment_proxy
+N03,MC-dropout pairwise MLP,Neural,EUBO_moment_proxy

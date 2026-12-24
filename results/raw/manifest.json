@@ -1,0 +1,42 @@
+{
+  "shards": [
+    {
+      "file": "sessions-01.csv.gz",
+      "rows": 40000,
+      "bytes": 25260451,
+      "sha256": "5e5d10aedba820a39f21d759875ff6c436be1b1e81a1af6bf895813644618c74"
+    },
+    {
+      "file": "sessions-02.csv.gz",
+      "rows": 40000,
+      "bytes": 24952058,
+      "sha256": "79e3882e779a8554b89a1ee42e7d06c015ec038517eb009b07770a10343a1eab"
+    },
+    {
+      "file": "sessions-03.csv.gz",
+      "rows": 40000,
+      "bytes": 24107836,
+      "sha256": "e7f89aaac00dabf9afbc36410b0b13cae419a43b04dbb03f981b18d26c8cdc8c"
+    },
+    {
+      "file": "sessions-04.csv.gz",
+      "rows": 40000,
+      "bytes": 23360611,
+      "sha256": "6872f296cc50f83e7750e4d98af041ba593e6363120ec32502a59ee88fa1a5b2"
+    },
+    {
+      "file": "sessions-05.csv.gz",
+      "rows": 26840,
+      "bytes": 16531351,
+      "sha256": "1f18ca9441d85a93a46c8f5e72d3de671eb0cddb44d4fa2dbb7a047b0cee8a17"
+    }
+  ],
+  "sessions.csv.gz": {
+    "rows": 186840,
+    "csv_sha256": "669ca7afc60d7e4885fc9eefe0ff945eb8467c877a2713969c36a8f74c8e18ac"
+  },
+  "ablation_sessions.csv.gz": {
+    "rows": 93960,
+    "csv_sha256": "087bf3e439699b3373d7e5c64557025fc5e760a1465a216b6e8dd659a4922521"
+  }
+}

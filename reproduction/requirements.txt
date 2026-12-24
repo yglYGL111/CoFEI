@@ -1,0 +1,12 @@
+botorch==0.18.1
+gpytorch==1.15.2
+joblib==1.6.0
+lightgbm==4.7.0
+linear-operator==0.6.1
+numpy==2.5.3
+pandas==2.3.3
+scikit-learn==1.9.1
+scipy==1.18.1
+threadpoolctl==3.7.0
+torch==2.14.1
+xgboost==3.4.1

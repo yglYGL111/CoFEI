@@ -1,0 +1,20 @@
+archive_arm,paper_setting,paper_name,record_type
+A,A,Target-only,session
+B,B,Native,session
+Duel,C,CoFEI-only,session
+DuelD,D,Native + CoFEI,session
+Native,,Native challenger,session
+NativeD,,Native challenger with native fusion,session
+DuelFixed,,Fixed authority,session
+DuelAll,,Unrestricted access,session
+DuelOpen,,Binary access,session
+RP,,Random pairs,session
+SP,,Source-only queries,session
+SO,,Source-only (no feedback),static
+E1,,Direct fusion,session
+E2,,Evidence-weighted fusion,session
+E3,,Beta-LCB reliability gate,session
+E6,,Fixed source opponent,session
+E7,,Fixed native opponent,session
+DuelFit,,"CoFEI, learner output",derived
+NativeFit,,"Native, learner output",derived

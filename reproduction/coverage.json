@@ -1,0 +1,401 @@
+{
+  "file": "../results/raw/manifest.json",
+  "rows": 186840,
+  "counts": {
+    "COMPLETE": 186768,
+    "FAILED": 72
+  },
+  "modules": {
+    "M1": {
+      "COMPLETE": 49674,
+      "FAILED": 6
+    },
+    "M2": {
+      "COMPLETE": 29505,
+      "FAILED": 15
+    },
+    "M3": {
+      "COMPLETE": 52187,
+      "FAILED": 13
+    },
+    "M4": {
+      "COMPLETE": 12952,
+      "FAILED": 8
+    },
+    "M5": {
+      "COMPLETE": 7170,
+      "FAILED": 30
+    },
+    "M6": {
+      "COMPLETE": 35280
+    }
+  },
+  "groups": {
+    "M1/Duel/Weak": {
+      "COMPLETE": 16557,
+      "FAILED": 3
+    },
+    "M1/Duel/High": {
+      "COMPLETE": 16558,
+      "FAILED": 2
+    },
+    "M1/A/None": {
+      "COMPLETE": 2760
+    },
+    "M1/Duel/Harmful": {
+      "COMPLETE": 5520
+    },
+    "M1/Duel/Mismatch": {
+      "COMPLETE": 5519,
+      "FAILED": 1
+    },
+    "M1/Native/None": {
+      "COMPLETE": 2760
+    },
+    "M2/DuelD/High": {
+      "COMPLETE": 2879,
+      "FAILED": 1
+    },
+    "M2/B/Weak": {
+      "COMPLETE": 2878,
+      "FAILED": 2
+    },
+    "M2/NativeD/Mismatch": {
+      "COMPLETE": 959,
+      "FAILED": 1
+    },
+    "M2/B/High": {
+      "COMPLETE": 2880
+    },
+    "M2/NativeD/Weak": {
+      "COMPLETE": 2880
+    },
+    "M2/DuelD/Harmful": {
+      "COMPLETE": 960
+    },
+    "M2/Duel/High": {
+      "COMPLETE": 2160
+    },
+    "M2/NativeD/High": {
+      "COMPLETE": 2879,
+      "FAILED": 1
+    },
+    "M2/Native/None": {
+      "COMPLETE": 359,
+      "FAILED": 1
+    },
+    "M2/DuelD/Mismatch": {
+      "COMPLETE": 959,
+      "FAILED": 1
+    },
+    "M2/Duel/Weak": {
+      "COMPLETE": 2157,
+      "FAILED": 3
+    },
+    "M2/DuelD/Weak": {
+      "COMPLETE": 2878,
+      "FAILED": 2
+    },
+    "M2/Duel/Harmful": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M2/B/Mismatch": {
+      "COMPLETE": 960
+    },
+    "M2/Duel/Mismatch": {
+      "COMPLETE": 719,
+      "FAILED": 1
+    },
+    "M2/B/Harmful": {
+      "COMPLETE": 960
+    },
+    "M2/NativeD/Harmful": {
+      "COMPLETE": 960
+    },
+    "M2/A/None": {
+      "COMPLETE": 360
+    },
+    "M3/SP/Harmful": {
+      "COMPLETE": 719,
+      "FAILED": 1
+    },
+    "M3/E1/High": {
+      "COMPLETE": 2160
+    },
+    "M3/E2/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/E1/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/SP/High": {
+      "COMPLETE": 2159,
+      "FAILED": 1
+    },
+    "M3/DuelFixed/High": {
+      "COMPLETE": 2160
+    },
+    "M3/E6/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/DuelOpen/High": {
+      "COMPLETE": 2160
+    },
+    "M3/E2/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/DuelAll/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/E7/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/SP/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/E3/High": {
+      "COMPLETE": 2160
+    },
+    "M3/DuelFixed/Weak": {
+      "COMPLETE": 2158,
+      "FAILED": 2
+    },
+    "M3/E7/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/E7/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/E6/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/E6/Mismatch": {
+      "COMPLETE": 719,
+      "FAILED": 1
+    },
+    "M3/E2/High": {
+      "COMPLETE": 2160
+    },
+    "M3/E6/High": {
+      "COMPLETE": 2159,
+      "FAILED": 1
+    },
+    "M3/E7/High": {
+      "COMPLETE": 2160
+    },
+    "M3/E3/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/E3/Weak": {
+      "COMPLETE": 2160
+    },
+    "M3/DuelOpen/Weak": {
+      "COMPLETE": 2158,
+      "FAILED": 2
+    },
+    "M3/RP/None": {
+      "COMPLETE": 360
+    },
+    "M3/E1/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/DuelAll/Weak": {
+      "COMPLETE": 2159,
+      "FAILED": 1
+    },
+    "M3/E3/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/E1/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/SP/Mismatch": {
+      "COMPLETE": 719,
+      "FAILED": 1
+    },
+    "M3/DuelFixed/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/E2/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M3/DuelFixed/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/DuelAll/High": {
+      "COMPLETE": 2160
+    },
+    "M3/DuelAll/Harmful": {
+      "COMPLETE": 720
+    },
+    "M3/DuelOpen/Mismatch": {
+      "COMPLETE": 719,
+      "FAILED": 1
+    },
+    "M3/DuelOpen/Harmful": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M4/DuelAll/Random": {
+      "COMPLETE": 720
+    },
+    "M4/DuelAll/ReverseForward": {
+      "COMPLETE": 720
+    },
+    "M4/DuelOpen/ReverseForward": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M4/E7/Random": {
+      "COMPLETE": 720
+    },
+    "M4/E7/ReverseForward": {
+      "COMPLETE": 720
+    },
+    "M4/E6/ReverseForward": {
+      "COMPLETE": 720
+    },
+    "M4/Duel/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/DuelOpen/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/DuelFixed/Random": {
+      "COMPLETE": 720
+    },
+    "M4/DuelFixed/ReverseForward": {
+      "COMPLETE": 720
+    },
+    "M4/E6/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/E6/Random": {
+      "COMPLETE": 720
+    },
+    "M4/Duel/ReverseForward": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M4/E7/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/DuelFixed/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/DuelAll/ForwardReverse": {
+      "COMPLETE": 720
+    },
+    "M4/DuelOpen/Random": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M4/Duel/Random": {
+      "COMPLETE": 718,
+      "FAILED": 2
+    },
+    "M5/B/Engineering": {
+      "COMPLETE": 1196,
+      "FAILED": 4
+    },
+    "M5/DuelD/Engineering": {
+      "COMPLETE": 1196,
+      "FAILED": 4
+    },
+    "M5/Duel/Engineering": {
+      "COMPLETE": 1198,
+      "FAILED": 2
+    },
+    "M5/A/Engineering": {
+      "COMPLETE": 1192,
+      "FAILED": 8
+    },
+    "M5/NativeD/Engineering": {
+      "COMPLETE": 1194,
+      "FAILED": 6
+    },
+    "M5/Native/Engineering": {
+      "COMPLETE": 1194,
+      "FAILED": 6
+    },
+    "M6/DuelAll/High": {
+      "COMPLETE": 2160
+    },
+    "M6/E6/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/E7/High": {
+      "COMPLETE": 2160
+    },
+    "M6/Duel/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/DuelOpen/High": {
+      "COMPLETE": 2160
+    },
+    "M6/E7/Harmful": {
+      "COMPLETE": 720
+    },
+    "M6/E6/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/DuelFixed/High": {
+      "COMPLETE": 2160
+    },
+    "M6/A/None": {
+      "COMPLETE": 360
+    },
+    "M6/DuelOpen/Harmful": {
+      "COMPLETE": 720
+    },
+    "M6/DuelFixed/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/DuelOpen/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/DuelOpen/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/DuelFixed/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/DuelAll/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/E6/High": {
+      "COMPLETE": 2160
+    },
+    "M6/Duel/High": {
+      "COMPLETE": 2160
+    },
+    "M6/Native/None": {
+      "COMPLETE": 360
+    },
+    "M6/DuelAll/Harmful": {
+      "COMPLETE": 720
+    },
+    "M6/E7/Weak": {
+      "COMPLETE": 2160
+    },
+    "M6/E7/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/Duel/Harmful": {
+      "COMPLETE": 720
+    },
+    "M6/Duel/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/DuelAll/Mismatch": {
+      "COMPLETE": 720
+    },
+    "M6/DuelFixed/Harmful": {
+      "COMPLETE": 720
+    },
+    "M6/E6/Harmful": {
+      "COMPLETE": 720
+    }
+  }
+}

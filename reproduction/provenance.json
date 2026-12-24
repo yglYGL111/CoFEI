@@ -1,0 +1,21 @@
+{
+    "formal_run_sha256": "ce0c9ab26f9f733c7cf6e6249e0044608ff63a6202574e900e547fdb44f5ca3b",
+    "input_bundle_sha256": "eeec58ee5b8abdd97b61d61b0e4ac2ab8dd8521b0676e5a61022a821187b4485",
+    "linux_env_sha256": "3f7b0a1f318771bb7b908dac5c452473bdf6ed5df57af90c248b51aac3ac6baa",
+    "packages": {
+        "botorch": "0.18.1",
+        "gpytorch": "1.15.2",
+        "joblib": "1.6.0",
+        "lightgbm": "4.7.0",
+        "linear-operator": "0.6.1",
+        "numpy": "2.5.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.7.0",
+        "torch": "2.14.1",
+        "xgboost": "3.4.1"
+    },
+    "platform": "Linux x86_64",
+    "python": "3.12"
+}
