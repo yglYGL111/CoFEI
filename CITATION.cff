@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the CoFEI manuscript and identify the commit used for your analysis."
+type: software
+title: "CoFEI: A general framework for contestable fusion of external information in pairwise preference optimization"
+authors:
+  - family-names: Yang
+    given-names: Guangli
+  - family-names: Ren
+    given-names: Shan
+  - family-names: Wang
+    given-names: Jin
+  - family-names: Shi
+    given-names: Haoliang
+  - family-names: Wang
+    given-names: Chuang
+repository-code: "https://github.com/yglYGL111/CoFEI"
+keywords:
+  - pairwise preference optimization
+  - Bayesian optimization
+  - external information
+  - preference learning
