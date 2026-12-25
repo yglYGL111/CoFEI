@@ -1,5 +1,5 @@
 """Exact and Monte Carlo two-sided sign-flip tests used by the paper."""
-import numpy as np
+
 MC_SEED = 20261217
 DRAWS = 99999
 
@@ -30,6 +30,8 @@ def sign_flip(values, *, engineering=False):
         return sum(abs(z) >= observed for z in totals) / len(totals)
     # Each uniform 10-bit word selects an independent block of ten fair signs.
     # Small lookup tables preserve exact sums even when signs cancel to a tie.
+    import numpy as np
+
     rng = np.random.default_rng(MC_SEED)
     dtype = np.int64 if sum(map(abs, differences)) < (1 << 63) else object
     totals = np.zeros(DRAWS, dtype=dtype)

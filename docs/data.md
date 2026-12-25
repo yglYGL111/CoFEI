@@ -68,6 +68,11 @@ $P(i\succ j)=1/(1+\exp(-8(u_i-u_j)))$ in a consistent candidate order.
 Matched designs use the same draws. After query paths diverge, a common uniform
 can produce different observed winners.
 
+For [Table A.4](../supplement/pool320/), the simulator generates the same
+random draws in the same order. At each of the 18 adaptive comparisons,
+the full-pool policy ranks all 320 candidates. The challenger and incumbent
+still undergo a single comparison. Both seed batches enter the analysis.
+
 The first incumbent is the learner's recommendation after initialization.
 The source nominates from the authorized prefix of the learner ranking. If the
 nominee is the incumbent or the pair is forbidden, CoFEI takes the first legal

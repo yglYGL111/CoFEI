@@ -10,7 +10,7 @@ python -B analysis/reproduce.py
 python -B tests/test_results.py
 ```
 
-The second command recalculates all 17 CSV files in [tables](../results/tables/) and [figures](../results/figures/), including the separate full-pool replay for Fig. 6. It compares each cell with the archived result in a temporary directory, allowing relative error up to 1e-12 or absolute error up to 1e-14 for floating-point values. To keep new files or reconstruct the two historical CSV archives, choose unused output directories.
+The second command recalculates all 19 CSV files in [tables](../results/tables/) and [figures](../results/figures/), including Fig. 6 and Table A.4. It compares each cell with the archived result in a temporary directory, allowing relative error up to 1e-12 or absolute error up to 1e-14 for floating-point values. To keep new files or reconstruct the two historical CSV archives, choose unused output directories.
 
 ```sh
 python -B analysis/reproduce.py --output outputs/rebuilt
@@ -29,6 +29,10 @@ The [five raw shards](../results/raw/) are independently readable gzip-compresse
 | M4 | 12,960 | Random and changing guidance |
 | M5 | 7,200 | Three engineering cases |
 | M6 | 35,280 | Second ablation batch |
+
+The [Table A.4 supplement](../supplement/pool320/) adds 15,360 full-pool sessions
+outside this six-module archive. The 30-candidate runs already appear in M2,
+M3 and M6. The Figure 6 extracts overlap both archives.
 
 The ablation subset includes M2 arms `A`, `Native`, `Duel` and all M3 and M6 rows. To read a subset directly, use the streaming reader.
 
@@ -90,6 +94,7 @@ Within `rounds`, `S` and `F` count past agreements and contradictions, and `gamm
 | [Appendix A.3](../results/tables/appendix_a3.csv) and [Fig. 4](../results/figures/figure4.csv) | Authority after 0 through 24 observations, reconstructed from source scores and observed comparisons. Adaptive rounds 1–9 and 10–18 use observations 6–14 and 15–23. The sign switches after observation 15 for ForwardReverse and ReverseForward. Random permutes one score vector per task and source seed. The field closed_10_18 reports the fraction with k equal to one throughout the last nine rounds. |
 | [Fig. 5](../results/figures/figure5.csv) | Native proposal ranks on designs completed by all four fusion rules. |
 | [Fig. 6](../results/figures/figure6.csv) | [Full-pool replay](../supplement/figure6.py) for 958 designs matched across both policies and both pool sizes. Positive cumulative regret reduction indicates an improvement on repeated nominations. |
+| [Table A.4](../results/tables/table_a4.csv) and [tests](../results/tables/table_a4_tests.csv) | Final regret on 7,669 four-way matches. Each condition and the average contribute three contrasts to a single Holm correction. Positive Binary access minus CoFEI differences favor CoFEI. |
 | [Fig. 7](../results/figures/figure7.csv) | Utility gaps, better-candidate choice probabilities and fractions below 0.60 on designs shared by all three policies. |
 | [Table 5](../results/tables/table5.csv) and [Fig. 8](../results/figures/figure8.csv) | [Continuous-utility rescoring](../results/tables/engineering_sessions.csv) of the archived M5 actions and recommendations. The raw M5 outcomes use ranks. Fig. 8 averages the four methods within each jointly completed seed and reports the standard error over seeds. |
 

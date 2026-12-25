@@ -1,6 +1,7 @@
 """Fast integrity and statistical checks. Run the analysis CLI for every cell."""
 from collections import Counter
 import csv
+import gzip
 import hashlib
 from itertools import islice
 from pathlib import Path
@@ -72,6 +73,49 @@ class ArchivedResults(unittest.TestCase):
         self.assertEqual(len(f6), 2 * 2 * 18)
         self.assertEqual({r["paired_designs"] for r in f6}, {"958"})
         self.assertEqual(len(records("figures/figure8.csv")), 3 * 4 * 2 * 18)
+
+    def test_table_a4(self):
+        cells = records("tables/table_a4.csv")
+        tests = records("tables/table_a4_tests.csv")
+        counts = {"High": 2878, "Weak": 2875, "Mismatch": 958, "Harmful": 958, "Average": 7669}
+        self.assertEqual((len(cells), len(tests)), (20, 15))
+        for r in cells + tests:
+            self.assertEqual(int(r["matched"]), counts[r["condition"]])
+            self.assertEqual(int(r["families"]), 15)
+        for env in counts:
+            m = {r["cell"]: float(r["mean"]) for r in cells if r["condition"] == env}
+            d = {r["contrast"]: float(r["delta"]) for r in tests if r["condition"] == env}
+            for n in ("30", "320"):
+                self.assertAlmostEqual(d["Binary-CoFEI_" + n], m["Binary_" + n] - m["CoFEI_" + n])
+            self.assertAlmostEqual(d["gap_320_minus_30"], d["Binary-CoFEI_320"] - d["Binary-CoFEI_30"])
+        self.assertEqual({r["holm_size"] for r in tests}, {"15"})
+        self.assertEqual(holm([float(r["p_raw"]) for r in tests]), [float(r["p_holm"]) for r in tests])
+
+    def test_figure6_full_pool_subset(self):
+        def read(name):
+            with gzip.open(ROOT / "supplement" / name, "rt", encoding="utf-8-sig", newline="") as stream:
+                yield from csv.DictReader(stream)
+
+        subset = {r["id"]: r for r in read("mismatch_sessions.csv.gz") if r["pool"] == "320"}
+        self.assertEqual(len(subset), 1920)
+        seen = set()
+        for r in read("pool320/sessions.csv.gz"):
+            if r["env"] == "Mismatch":
+                sid = r["id"]
+                self.assertNotIn(sid, seen)
+                seen.add(sid)
+                self.assertEqual({k: r[k] for k in subset[sid]}, subset[sid])
+        self.assertEqual(seen, set(subset))
+
+        def subset_rounds(name):
+            return (r for r in read(name) if r["id"] in subset)
+
+        checks = 0
+        for a, b in zip(subset_rounds("mismatch_rounds.csv.gz"),
+                        subset_rounds("pool320/rounds.csv.gz"), strict=True):
+            self.assertEqual(a, b)
+            checks += 1
+        self.assertEqual(checks, 1919 * 18)
 
 
 if __name__ == "__main__":

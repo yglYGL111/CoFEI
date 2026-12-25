@@ -22,7 +22,7 @@ python -B -m unittest discover -s tests -p "test_models.py"
 ```
 
 `check` verifies input checksums, the task and score banks, the interaction
-streams and the identity, status and group counts of all archived sessions.
+streams and the identity, status and group counts of the six main modules.
 `static` recomputes the 480 source-only decisions without fitting a model.
 `run` reads the eight design fields of each selected session, regenerates
 the experiment, and compares the output with the recorded trajectory.
@@ -127,6 +127,39 @@ and unrestricted access. Other control codes follow the
 [archive mapping](../results/arm_mapping.csv). The raw IDs are part of each
 session's hash. Learner-output controls reuse the corresponding trajectory's
 `learner_final_id` and require no additional model fitting.
+
+## Full-pool replay
+
+[replay320.py](../reproduction/replay320.py) uses the [Table A.4 archive](../supplement/pool320/).
+The simulator draws the original pools, initial pairs and feedback uniforms
+in their original order. Each active comparison then uses the full library.
+The model sees only the comparison history. Both policies update the current
+incumbent with the observed winner.
+
+```bash
+python -B reproduction/replay320.py sample
+python -B reproduction/replay320.py run --model CB --workers 3
+python -B reproduction/replay320.py run --model PI --arm Binary --env Weak --limit 1
+python -B reproduction/replay320.py run --id 15842 15843
+```
+
+`sample` refits the first complete session for each learner, policy and
+condition. `run` accepts `--model` (PI or CB), `--arm` (CoFEI or Binary),
+`--task`, `--env`, `--source-seed`, `--seed`, and either a list of
+`--id` values or a `--limit`. An unfiltered run visits all 15,360 sessions.
+The process reports differences and exits with a nonzero status on a mismatch.
+Use the [analysis environment](../analysis/requirements.txt) for Crowd-BT and
+the [model environment](../reproduction/requirements.txt) for πBO-Pair.
+
+The full-pool Crowd-BT runs used Windows, Python 3.10.11, NumPy 2.2.6
+and SciPy 1.15.3. The πBO-Pair runs used Linux, Python 3.12.3, NumPy 2.5.3,
+SciPy 1.18.1, PyTorch 2.14.1 and BoTorch 0.18.1.
+
+Crowd-BT updates its state after each comparison. The GP replay reuses fits
+only for identical tasks, interaction seeds and ordered histories. It retries
+a GP fitting failure once and checks the final status against the archive.
+For complete runs, checks include the initial recommendation, all 18 actions,
+access widths, nominee ranks, observed winners and final metrics.
 
 ## Verification scope
 

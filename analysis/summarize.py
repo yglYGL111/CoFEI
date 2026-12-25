@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from .paired import DRAWS, MC_SEED, holm, sign_flip
+from .table_a4 import rebuild as rebuild_a4
 from supplement.figure6 import trajectories
 
 
@@ -350,3 +351,4 @@ def rebuild(root, rows, dest):
     ablations(physical, static, families, labels, tables)
     interventions(labels, records, complete, traces, tables, figures)
     write(figures / "figure6.csv", list(trajectories()))
+    rebuild_a4(tables)
