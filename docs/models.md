@@ -128,25 +128,47 @@ and unrestricted access. Other control codes follow the
 session's hash. Learner-output controls reuse the corresponding trajectory's
 `learner_final_id` and require no additional model fitting.
 
+## Figure 2 replay
+
+[Figure 2](../results/figures/figure2.csv) uses module M1 with a fresh pool of
+30 candidates per adaptive comparison. Generate the statistics from all
+recorded M1 runs with `python -B analysis/reproduce.py`. To check the model
+fits, use the full model environment and run the following from the repository root.
+
+```bash
+python -B reproduction/replay.py figure2
+python -B reproduction/replay.py run --module M1 --arm Native --model B01 --limit 1
+```
+
+The first command refits 138 sessions. Each of the 23 learners starts on
+Sphere-2 with interaction seed 200. Target-only and Native challenger each
+run once. CoFEI runs under High (0.1), Weak (0.7), Mismatch (0.0) and
+Harmful (0.2) with source seed 100. The second command selects one
+Native challenger session. Omit `--model B01 --limit 1` to refit all 2,760
+M1 Native challenger controls.
+
 ## Full-pool replay
 
-[replay320.py](../reproduction/replay320.py) uses the [Table A.4 archive](../supplement/pool320/).
+[replay320.py](../reproduction/replay320.py) uses the [full-pool archive](../supplement/pool320/).
 The simulator draws the original pools, initial pairs and feedback uniforms
 in their original order. Each active comparison then uses the full library.
-The model sees only the comparison history. Both policies update the current
+The model sees only the comparison history. All three policies update the current
 incumbent with the observed winner.
 
 ```bash
 python -B reproduction/replay320.py sample
+python -B reproduction/replay320.py run --arm Native
 python -B reproduction/replay320.py run --model CB --workers 3
 python -B reproduction/replay320.py run --model PI --arm Binary --env Weak --limit 1
 python -B reproduction/replay320.py run --id 15842 15843
 ```
 
-`sample` refits the first complete session for each learner, policy and
-condition. `run` accepts `--model` (PI or CB), `--arm` (CoFEI or Binary),
+`sample` refits 18 examples. Each learner contributes one session per
+source condition for CoFEI and Binary access, plus one Native challenger
+control. `run` accepts `--model` (PI or CB), `--arm` (CoFEI, Binary or Native),
 `--task`, `--env`, `--source-seed`, `--seed`, and either a list of
-`--id` values or a `--limit`. An unfiltered run visits all 15,360 sessions.
+`--id` values or a `--limit`. An unfiltered run visits all 15,840 sessions.
+The 480 controls have `--env None` and no source seed.
 The process reports differences and exits with a nonzero status on a mismatch.
 Use the [analysis environment](../analysis/requirements.txt) for Crowd-BT and
 the [model environment](../reproduction/requirements.txt) for πBO-Pair.

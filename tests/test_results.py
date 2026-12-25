@@ -3,7 +3,8 @@ from collections import Counter
 import csv
 import gzip
 import hashlib
-from itertools import islice
+from itertools import islice, product
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -45,6 +46,45 @@ class ArchivedResults(unittest.TestCase):
         self.assertEqual(sign_flip([1] * 15), 2 / 32768)
         self.assertEqual(sign_flip([0, -1, 1]), 1.0)
         self.assertEqual(holm([.04, .01, .001]), [.04, .02, .003])
+
+    def test_figure2_series(self):
+        data = records("figures/figure2.csv")
+        names = {"A": "Target-only", "Native": "Native challenger", "C": "CoFEI"}
+        conditions = ("High", "Weak", "Mismatch", "Harmful")
+        metrics = ("AIP", "final_regret")
+        series = {(r["arm"], r["condition"], r["metric"]): r for r in data}
+        self.assertEqual(len(data), 30)
+        self.assertEqual(set(series), set(product(names, (*conditions, "Average"), metrics)))
+        for (arm, env, metric), r in series.items():
+            self.assertEqual(r["setting"], names[arm])
+            self.assertEqual(r["n_units"], "15")
+            if arm in ("A", "Native"):
+                self.assertEqual(r["valid"], "2760")
+                for field in ("mean", "sd"):
+                    self.assertEqual(r[field], series[arm, "Average", metric][field])
+            elif env == "Average":
+                self.assertEqual(int(r["valid"]), sum(int(series[arm, e, metric]["valid"]) for e in conditions))
+                self.assertEqual(r["valid"], "44154")
+        native = series["Native", "Average", "final_regret"]
+        self.assertAlmostEqual(float(native["mean"]), 0.1830978450168855)
+        self.assertAlmostEqual(float(native["sd"]), 0.08563767513738003)
+        self.assertAlmostEqual(float(series["Native", "Average", "AIP"]["mean"]), 0.2029365578153684)
+
+    def test_full_pool_controls_and_totals(self):
+        with gzip.open(ROOT / "supplement/pool320/sessions.csv.gz", "rt", encoding="utf-8") as stream:
+            sessions = list(csv.DictReader(stream))
+        controls = [r for r in sessions if r["arm"] == "Native challenger"]
+        self.assertEqual(len(controls), 480)
+        with (ROOT / "docs/tasks.csv").open(encoding="utf-8-sig") as stream:
+            tasks = {r["task"] for r in csv.DictReader(stream)}
+        self.assertEqual({(r["task"], r["model"], int(r["seed"])) for r in controls},
+                         set(product(tasks, ("PI", "CB"), range(200, 216, 2))))
+        self.assertEqual({(r["env"], r["source_seed"], r["status"]) for r in controls},
+                         {("None", "", "COMPLETE")})
+        main = json.loads((ROOT / "reproduction/coverage.json").read_bytes())
+        self.assertEqual(main["rows"] + len(sessions), 202680)
+        completed = sum(r["status"] == "COMPLETE" for r in sessions)
+        self.assertEqual(main["counts"]["COMPLETE"] + completed, 202603)
 
     def test_contrasts(self):
         for file, sizes in (("paired_tests", {"3": 28, "5": 21}),

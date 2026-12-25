@@ -1,4 +1,4 @@
-"""Audit the full-library trajectories used by Table A.4 without fitting models.
+"""Audit the full-library trajectories and source-free controls without refitting.
 
 The frozen benchmark supplies the six initial comparisons, feedback stream,
 utilities and source scores. Candidate availability is always the full library.
@@ -30,6 +30,9 @@ def records(name):
 def planned():
     for batch, module in (("M2-M3", "M2"), ("M6", "M6")):
         sources, interactions = seeds(module)
+        # The native control runs once per task, learner and interaction seed.
+        yield from product((batch,), bench.TASKS, ("PI", "CB"), interactions,
+                           ("None",), (0.,), (None,), ("Native challenger",))
         for env, (_, levels) in bench.LEVELS.items():
             yield from product((batch,), bench.TASKS, ("PI", "CB"), interactions,
                                (env,), levels, sources, ("CoFEI", "Binary access"))
@@ -44,6 +47,8 @@ def source_positions(task, env, level, source_seed):
 
 
 def width(arm, s, f):
+    if arm == "Native challenger":
+        return 1
     if arm == "Binary access":
         return 320 if s > f else 1
     # Round 319 times the authority to the nearest integer, breaking ties down.
@@ -58,13 +63,15 @@ def score(row, name, expected):
 
 def check(session, key, rounds, initial_recs):
     batch, task, model, seed, env, level, source_seed, arm = key
-    # Both arms use the same static source and the original random stream.
+    # All arms use the original random stream. Only the two guided arms read scores.
     # bench.load consumes the original pool draws before drawing pairs and coins.
     module = "M6" if batch == "M6" else "M2"
-    data = bench.load(Job(module, task, model, "Duel", env, level, source_seed, seed))
+    native = arm == "Native challenger"
+    data = bench.load(Job(module, task, model, "A" if native else "Duel",
+                          env, level, source_seed, seed))
     if session["feedback_hash"] != engine.digest_array(data.coins):
         raise ValueError("incorrect feedback stream")
-    pos = source_positions(task, env, level, source_seed)
+    pos = None if native else source_positions(task, env, level, source_seed)
     u = data.utility
     s = f = 0
     initial = json.loads(session["initial"])
@@ -91,13 +98,14 @@ def check(session, key, rounds, initial_recs):
             x, c = int(row["nominee"]), int(row["challenger"])
             # At most 320-k higher-priority candidates can be outside the region.
             # At k=320 this identifies the exact nominee from the source alone.
-            if not 1 <= int(row["native_rank"]) <= k or pos[x] > 320 - k:
+            if (not 0 <= x < 320 or not 1 <= int(row["native_rank"]) <= k
+                    or (pos is not None and pos[x] > 320 - k)):
                 raise ValueError(f"ineligible nominee at comparison {t + 1}")
             i, j, y = int(row["left"]), int(row["right"]), int(row["label"])
             if (int(row["incumbent"]) != base or int(row["collision"]) != int(x == base)
                     or (x != base and c != x) or not 0 <= i < j < 320
                     or [i, j] != sorted((base, c))
-                    or (x == base and k > 1 and pos[c] < pos[x])):
+                    or (pos is not None and x == base and k > 1 and pos[c] < pos[x])):
                 raise ValueError(f"invalid challenger at comparison {t + 1}")
             base = i if y == 1 else j
             if int(row["winner"]) != base:
@@ -111,6 +119,10 @@ def check(session, key, rounds, initial_recs):
         if y != data.feedback(t, i, j):
             raise ValueError(f"incorrect feedback at comparison {t + 1}")
         source = data.sources[t]
+        if native:
+            if source is not None:
+                raise ValueError("native control has external scores")
+            continue
         vote = y * (float(source[i]) - float(source[j]))
         s += int(vote > 0)
         f += int(vote < 0)
@@ -126,10 +138,11 @@ def main():
     rounds = records("rounds.csv.gz")
     ids = set()
     initial_recs = {}
-    complete = 0
+    complete = controls = 0
     for row in records("sessions.csv.gz"):
+        source_seed = int(row["source_seed"]) if row["source_seed"] else None
         key = (row["batch"], row["task"], row["model"], int(row["seed"]), row["env"],
-               float(row["level"]), int(row["source_seed"]), row["arm"])
+               float(row["level"]), source_seed, row["arm"])
         sid = row["id"]
         if row["pool"] != "320" or not sid or sid in ids or key not in remaining:
             raise ValueError(f"Duplicate or unexpected session {sid}, {key}")
@@ -148,9 +161,12 @@ def main():
         except (IndexError, KeyError, ValueError) as exc:
             raise ValueError(f"Session {sid}, {key}: {exc}") from exc
         complete += 1
-    if remaining or len(ids) != 15360 or complete != 15355 or next(rounds, None) is not None:
+        controls += int(row["arm"] == "Native challenger")
+    if (remaining or len(ids) != 15840 or complete != 15835 or controls != 480
+            or next(rounds, None) is not None):
         raise ValueError("Unexpected session or round coverage")
-    print(f"Verified {len(ids):,} full-pool records, including {complete:,} complete sessions, "
+    print(f"Verified {len(ids):,} full-pool records, including {complete:,} complete sessions "
+          f"({controls:,} Native challenger controls), "
           f"{18 * complete:,} active comparisons and {len(ids) - complete} recorded failures.")
 
 

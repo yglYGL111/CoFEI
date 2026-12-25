@@ -30,9 +30,12 @@ The [five raw shards](../results/raw/) are independently readable gzip-compresse
 | M5 | 7,200 | Three engineering cases |
 | M6 | 35,280 | Second ablation batch |
 
-The [Table A.4 supplement](../supplement/pool320/) adds 15,360 full-pool sessions
-outside this six-module archive. The 30-candidate runs already appear in M2,
-M3 and M6. The Figure 6 extracts overlap both archives.
+The [full-pool supplement](../supplement/pool320/) adds 15,840 sessions.
+The 15,360 CoFEI and Binary access runs supply the 320-candidate columns
+of Table A.4. The 480 Native challenger controls each use one of two learners,
+30 tasks and eight interaction seeds. All 480 completed. The 30-candidate
+counterparts already appear in M2, M3 and M6. This gives 202,603 completed
+runs out of 202,680 overall, counting the Figure 6 extracts only once.
 
 The ablation subset includes M2 arms `A`, `Native`, `Duel` and all M3 and M6 rows. To read a subset directly, use the streaming reader.
 
@@ -88,7 +91,7 @@ Within `rounds`, `S` and `F` count past agreements and contradictions, and `gamm
 
 | Result | Data and unit of analysis |
 |---|---|
-| [Table 2](../results/tables/table2.csv) and [Fig. 2](../results/figures/figure2.csv) | [Learner statistics](../results/tables/learner_results.csv) and [supplementary paired tests](../results/tables/learner_tests.csv) across 15 families. The latter use 92 contrasts per metric. |
+| [Table 2](../results/tables/table2.csv) and [Fig. 2](../results/figures/figure2.csv) | M1 compares Target-only, Native challenger and CoFEI across 15 task families. The [learner statistics](../results/tables/learner_results.csv) and [paired tests](../results/tables/learner_tests.csv) retain the original A versus C comparisons, with 92 contrasts per metric. |
 | [Table 3](../results/tables/table3.csv) and [Fig. 3](../results/figures/figure3.csv) | Four methods under four guidance conditions. Fig. 3 reports each family's matched D minus B effect. |
 | [Table 4](../results/tables/table4.csv) and [ablation tests](../results/tables/ablation_tests.csv) | Equal weights for πBO-Pair and Crowd-BT. Source-independent controls are expanded over matched designs. Early-only variants use the first batch. Tests compare CoFEI to 14 controls across the four conditions and their average, giving 70 contrasts per metric. SO has no comparisons. |
 | [Appendix A.3](../results/tables/appendix_a3.csv) and [Fig. 4](../results/figures/figure4.csv) | Authority after 0 through 24 observations, reconstructed from source scores and observed comparisons. Adaptive rounds 1–9 and 10–18 use observations 6–14 and 15–23. The sign switches after observation 15 for ForwardReverse and ReverseForward. Random permutes one score vector per task and source seed. The field closed_10_18 reports the fraction with k equal to one throughout the last nine rounds. |
@@ -97,6 +100,14 @@ Within `rounds`, `S` and `F` count past agreements and contradictions, and `gamm
 | [Table A.4](../results/tables/table_a4.csv) and [tests](../results/tables/table_a4_tests.csv) | Final regret on 7,669 four-way matches. Each condition and the average contribute three contrasts to a single Holm correction. Positive Binary access minus CoFEI differences favor CoFEI. |
 | [Fig. 7](../results/figures/figure7.csv) | Utility gaps, better-candidate choice probabilities and fractions below 0.60 on designs shared by all three policies. |
 | [Table 5](../results/tables/table5.csv) and [Fig. 8](../results/figures/figure8.csv) | [Continuous-utility rescoring](../results/tables/engineering_sessions.csv) of the archived M5 actions and recommendations. The raw M5 outcomes use ranks. Fig. 8 averages the four methods within each jointly completed seed and reports the standard error over seeds. |
+
+In Figure 2, `arm` takes the values `A`, `Native` and `C` (raw M1 codes
+`A`, `Native` and `Duel`). The 24 plotted rows cover two metrics and four
+conditions. Six rows marked `Average` give equal-weight summaries across
+conditions. The `valid` field counts completed sessions underlying each row.
+Both source-free series reuse their respective 2,760 sessions across the four
+conditions. CoFEI uses 44,154 completed sessions across those conditions.
+The [Figure 2 replay](models.md#figure-2-replay) checks a fixed sample.
 
 For benchmark summaries, average from the innermost stratum outward over interaction seeds, source seeds, levels, conditions when pooled, tasks and learners when pooled. The final mean and sample SD use the 15 family values. Engineering summaries use completed seeds. A cell can therefore have a different valid count from its paired comparison.
 

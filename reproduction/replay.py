@@ -111,15 +111,34 @@ def sample_group(row):
     return None
 
 
+def figure2_keys():
+    """One common design per learner, with two controls and four source conditions."""
+    from cofei.m1 import MODELS
+
+    policies = (("A", "None", 0., None), ("Native", "None", 0., None),
+                (ALIASES["C"], "High", .1, 100), (ALIASES["C"], "Weak", .7, 100),
+                (ALIASES["C"], "Mismatch", 0., 100), (ALIASES["C"], "Harmful", .2, 100))
+    return {key(Job("M1", "Sphere-2", model, arm, env, level, source, 200))
+            for model in MODELS for arm, env, level, source in policies}
+
+
 def selected(args):
     seen = set()
     groups = set()
+    if args.mode == "figure2":
+        targets = figure2_keys()
     if args.mode == "models":
         from cofei.m1 import MODELS
         targets = {("M1", model, ALIASES["C"]) for model in MODELS}
         targets.update(("M2", model, ALIASES["D"]) for model in ("PI", "API", "CB", "SL"))
     count = 0
     for r in archive(args.source):
+        if args.mode == "figure2":
+            if r["key"] not in targets:
+                continue
+            if r["status"] != "COMPLETE":
+                raise ValueError(f"Expected a complete Figure 2 example: {r['key']}")
+            targets.remove(r["key"])
         if args.mode == "models":
             group = (r["module"], r["model"], r["arm"])
             if r["status"] != "COMPLETE" or group not in targets:
@@ -140,9 +159,9 @@ def selected(args):
         seen.add(r["key"])
         count += 1
         yield source_job(r), r
-        if count == args.limit or (args.mode == "models" and not targets):
+        if count == args.limit or (args.mode in ("models", "figure2") and not targets):
             break
-    if args.mode == "models" and targets:
+    if args.mode in ("models", "figure2") and targets:
         raise ValueError(f"Missing model examples: {sorted(targets)}")
     if args.mode == "sample" and count != 61:
         raise ValueError(f"expected 61 sample sessions, found {count}")
@@ -279,7 +298,7 @@ def main():
     if not __debug__:
         raise RuntimeError("use normal Python without -O")
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("mode", choices=("check", "run", "sample", "models", "static"))
+    ap.add_argument("mode", choices=("check", "run", "sample", "models", "figure2", "static"))
     ap.add_argument("--source", type=Path, default=DEFAULT, help="directory of session shards and manifest.json")
     ap.add_argument("--strict", action="store_true", help="validate all formal solver versions and adapters")
     ap.add_argument("--workers", type=positive, default=1)
@@ -295,7 +314,7 @@ def main():
             getattr(args, k) is not None for k in ("module", "model", "task", "env",
                                                    "arm", "key", "out", "limit", "seed"))):
         ap.error("check and static operate on the complete release")
-    if args.mode in ("sample", "models") and any(getattr(args, k) is not None for k in
+    if args.mode in ("sample", "models", "figure2") and any(getattr(args, k) is not None for k in
                                      ("module", "model", "task", "env", "arm", "key", "limit", "seed")):
         ap.error(f"{args.mode} uses a fixed design")
     inputs(args.strict)

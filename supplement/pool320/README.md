@@ -1,4 +1,4 @@
-# Table A.4 · Candidate pool size
+# Full-pool experiment · Appendix A.1 and Table A.4
 
 [Sessions](sessions.csv.gz) · [Rounds](rounds.csv.gz) · [Final regret](../../results/tables/table_a4.csv) · [Paired tests](../../results/tables/table_a4_tests.csv)
 
@@ -7,6 +7,12 @@ learners (πBO-Pair and Crowd-BT) and four source conditions. In the main
 experiment the learner ranks a fresh sample of 30 candidates at each step.
 In the full-pool experiment it ranks all 320 candidates at every step.
 Both policies receive six initial comparisons and 18 adaptive comparisons.
+
+Appendix A.1 counts a further 480 **Native challenger** controls in this
+archive. These runs use the same feedback protocol and all 320 candidates
+without external scores. A control depends only on the learner, task and
+interaction seed. The archive stores it once per combination of those three
+fields, across two learners, 30 tasks and eight interaction seeds.
 
 ## Reproduce the table
 
@@ -40,11 +46,20 @@ when policies choose different pairs.
 | Weak | 5,760 | 5,758 | 2,875 |
 | Mismatch | 1,920 | 1,919 | 958 |
 | Harmful | 1,920 | 1,920 | 958 |
-| Total | 15,360 | 15,355 | 7,669 |
+| Table A.4 subtotal | 15,360 | 15,355 | 7,669 |
+| Native challenger, source-free | 480 | 480 | — |
+| Full-pool archive | 15,840 | 15,835 | — |
 
 Of 7,680 planned designs, 7,669 completed both policies at both pool sizes.
 The [Figure 6 extracts](../README.md#figure-6) include the same mismatch
 sessions. Do not add them to the totals.
+
+For `arm=Native challenger`, `env` is the string `None`, `source_seed` is
+empty and `level` is 0.0. The support and opposition counts stay at zero
+and the width stays at one. If the learner's first candidate is the
+incumbent, the next eligible candidate challenges it. The winner stays.
+These controls are independent of the four source conditions and are
+excluded from the two-policy comparisons in Table A.4.
 
 ## Read the records
 
@@ -80,9 +95,10 @@ family of 15 tests.
 ## Verify trajectories and refit
 
 With the [analysis dependencies](../../analysis/requirements.txt),
-`python -B tools/verify_pool320.py` checks all 276,390 recorded adaptive
+`python -B tools/verify_pool320.py` checks all 285,030 recorded adaptive
 comparisons against the task data, source scores and simulated feedback.
 It checks eligibility using the recorded ranks. To reconstruct the rankings
 and the exact fallback challenger, install the [model dependencies](../../reproduction/requirements.txt)
-and run `python -B reproduction/replay320.py sample`. See the
+and run `python -B reproduction/replay320.py sample`. To refit all 480
+source-free controls, run `python -B reproduction/replay320.py run --arm Native`. See the
 [replay guide](../../docs/models.md#full-pool-replay) for full and selective runs.

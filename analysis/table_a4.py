@@ -37,6 +37,10 @@ def observations():
     full = {"Binary access": "Binary_320", "CoFEI": "CoFEI_320"}
     with gzip.open(FULL_POOL, "rt", encoding="utf-8-sig", newline="") as stream:
         for r in csv.DictReader(stream):
+            # Appendix A.1 also counts the source-independent control once per
+            # task, model and seed. It does not enter Table A.4's four-way match.
+            if r["pool"] == "320" and r["arm"] == "Native challenger":
+                continue
             if r["pool"] != "320" or r["arm"] not in full:
                 raise ValueError(f"Unexpected full-pool session {r['id']}")
             yield r, full[r["arm"]], r["batch"]

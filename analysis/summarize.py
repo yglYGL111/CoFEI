@@ -69,6 +69,28 @@ def adjust(rows, size):
     return rows
 
 
+def learner_overview(data, learners, cells):
+    """Figure 2 uses one source-independent Native challenger baseline for all conditions."""
+    native = {k: v for m in learners for k, v in data[2, m, "Native", "None"].items()}
+    families = reduce_units(native)
+    if len(native) != 2760 or len(families) != 15:
+        raise ValueError("Incomplete Native challenger coverage for Figure 2")
+    baseline = {metric: (fmean(values), stdev(values))
+                for metric, values in zip(METRICS, zip(*families.values()), strict=True)}
+    overview = []
+    for r in cells:
+        if r["model"] != "ALL":
+            continue
+        if r["arm"] == "A":
+            overview.append(r)
+            mean, sd = baseline[r["metric"]]
+            overview.append(dict(r, arm="Native", setting="Native challenger", mean=mean,
+                                 sd=sd, n_units=len(families), valid=len(native)))
+        elif r["arm"] == "C":
+            overview.append(dict(r, setting="CoFEI"))
+    return overview
+
+
 def studies(data, registry, tables, figures):
     cells = defaultdict(list)
     tests, dots, learner_tests = [], [], []
@@ -126,7 +148,7 @@ def studies(data, registry, tables, figures):
     write(tables / "table3.csv", cells[3])
     write(tables / "table5.csv", cells[5])
     write(tables / "paired_tests.csv", tests)
-    write(figures / "figure2.csv", [r for r in cells[2] if r["model"] == "ALL"])
+    write(figures / "figure2.csv", learner_overview(data, learners, cells[2]))
     write(figures / "figure3.csv", dots)
 
 
@@ -320,6 +342,8 @@ def rebuild(root, rows, dest):
             value = tuple(float(r[v]) for v in METRICS) if ok else None
             if mod in ("M1", "M2") and ok and a in ARMS:
                 records[2 if mod == "M1" else 3, m, ARMS[a], e][k] = value
+            if mod == "M1" and ok and a == "Native":
+                records[2, m, a, e][k] = value
             if m not in ("PI", "CB") or mod == "M1":
                 continue
             if mod == "M2" and a not in ("A", "Duel", "Native"):

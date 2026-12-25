@@ -1,9 +1,10 @@
 # Supplementary checks
 
-## Table A.4
+## Appendix A.1 and Table A.4
 
 The [full-pool archive](pool320/) contains all four source conditions for
-πBO-Pair and Crowd-BT. Run `python -B analysis/table_a4.py` from the repository
+πBO-Pair and Crowd-BT, plus 480 source-independent Native challenger sessions.
+Run `python -B analysis/table_a4.py` from the repository
 root to reproduce the comparison with the original 30-candidate sessions.
 The two Figure 6 files below are overlapping extracts for Mismatch only.
 

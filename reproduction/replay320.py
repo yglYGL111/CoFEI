@@ -1,4 +1,4 @@
-"""Refit and compare the archived 320-candidate runs for Table A.4.
+"""Refit the full-pool runs for Table A.4 and the Native challenger controls.
 
 The benchmark draws the original sub-pools before drawing initial edges and
 feedback coins. Keep that random stream, then offer the entire library at
@@ -26,7 +26,8 @@ from cofei.design import seeds
 import numpy as np
 
 DATA = replay.HERE.parent / "supplement" / "pool320"
-ARMS = {"CoFEI": replay.ALIASES["C"], "Binary access": replay.ALIASES["Binary"]}
+ARMS = {"CoFEI": replay.ALIASES["C"], "Binary access": replay.ALIASES["Binary"],
+        "Native challenger": "Native"}
 BATCHES = {"M2-M3": "M2", "M6": "M6"}
 SIZE = 320
 
@@ -78,6 +79,10 @@ def refit(job):
     data = engine.load(session.adapter_job(job))
     if data.n != SIZE or data.forbidden_repeats:
         raise ValueError("unexpected benchmark design")
+    rule = session.GATE.get(job.arm, job.arm)
+    native = rule == "A"
+    if any((source is None) != native for source in data.sources):
+        raise ValueError("unexpected source assignment")
     history = ()
     seen = set()
     crowd = (bench._module("reference/src/crowd_native.py").CrowdBT(n=SIZE)
@@ -108,9 +113,9 @@ def refit(job):
     for t in range(6, 24):
         if crowd is not None:
             ids = ranking(crowd.mu)
-        s, f = policy.counts(history, data.sources[:t])
-        _, k = policy.gate(job.arm, s, f, len(ids))
-        nominee = policy.source_best(ids[:k], data.sources[t])
+        s, f = (0, 0) if native else policy.counts(history, data.sources[:t])
+        _, k = policy.gate(rule, s, f, len(ids))
+        nominee = ids[0] if native else policy.source_best(ids[:k], data.sources[t])
         challenger = next(i for i in ids if i != base) if nominee == base else nominee
         pair = policy.edge(base, challenger)
         y, winner = observe(pair)
@@ -173,17 +178,23 @@ def designs(args):
             if int(row["id"]) not in wanted:
                 continue
             wanted.remove(int(row["id"]))
+        source_seed = int(row["source_seed"]) if row["source_seed"] else None
         j = Job(BATCHES[row["batch"]], row["task"], row["model"], ARMS[row["arm"]],
-                row["env"], float(row["level"]), int(row["source_seed"]), int(row["seed"]))
+                row["env"], float(row["level"]), source_seed, int(row["seed"]))
         src, interact = seeds(j.module)
-        if j.model not in ("CB", "PI") or j.source_seed not in src or j.seed not in interact:
+        if j.arm == "Native":
+            valid_source = j.source_seed is None and j.env == "None" and j.level == 0
+        else:
+            valid_source = (j.source_seed in src and j.env in bench.LEVELS
+                            and j.level in bench.LEVELS[j.env][1])
+        if j.model not in ("CB", "PI") or not valid_source or j.seed not in interact:
             raise ValueError(f"invalid design at {row['id']}")
         yield j, row, path
     if next(rounds, None) is not None:
         raise ValueError("orphan round")
     if wanted:
         raise ValueError(f"No matching record for session IDs {sorted(wanted)}")
-    if args.mode == "sample" and len(groups) != (8 if args.model else 16):
+    if args.mode == "sample" and len(groups) != (9 if args.model else 18):
         raise ValueError("incomplete sample coverage")
 
 
@@ -214,9 +225,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("sample", "run"))
     parser.add_argument("--model", choices=("PI", "CB"))
-    parser.add_argument("--arm", choices=("CoFEI", "Binary"))
+    parser.add_argument("--arm", choices=("CoFEI", "Binary", "Native"))
     parser.add_argument("--task", choices=sorted(bench.TASKS))
-    parser.add_argument("--env", choices=bench.LEVELS)
+    parser.add_argument("--env", choices=(*bench.LEVELS, "None"))
     parser.add_argument("--id", type=replay.positive, nargs="+", help="One or more full-pool session IDs")
     for field in ("source-seed", "seed", "limit", "workers"):
         parser.add_argument("--" + field, type=replay.positive,
@@ -229,6 +240,8 @@ def main():
         parser.error("sample accepts only --model and --workers")
     if args.arm == "Binary":
         args.arm = "Binary access"
+    if args.arm == "Native":
+        args.arm = "Native challenger"
     replay.inputs(False)
     init = replay.init_worker if args.model != "CB" else None
     if init and args.workers == 1:
